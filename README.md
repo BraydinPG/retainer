@@ -5,6 +5,9 @@ Learn while AI helps you ship.
 ## Table of contents
 
 - [Introduction](#introduction)
+- [What you'll see](#what-youll-see)
+  - [The steps page](#the-steps-page)
+  - [The concepts card](#the-concepts-card)
 - [Status](#status)
 - [Project structure](#project-structure)
 - [Documentation](#documentation)
@@ -31,6 +34,44 @@ so your time goes where it matters.
 
 **What it tracks:** importance ratings per step, and the concepts you've applied, reviewed and mastered,
 per concept and per repo. All data stays on your machine.
+
+## What you'll see
+
+Retainer isn't just a list in your terminal. Every plan opens as a visual page in your browser, so you can
+see the whole task at a glance, watch it progress step by step, and see your learning add up over time.
+
+<!-- Screenshot or short GIF of the steps page goes here once the frontend is built. -->
+
+### The steps page
+
+Your task, laid out as a flow of connected cards on a dark canvas, one card per step.
+
+- **The whole task at a glance:** cards are linked in order like a flow diagram, so you can see where you
+  are and what's coming next.
+- **What each step teaches:** every card shows its step number ("2 of 6"), its title, the concept it teaches,
+  a short description, and roughly how many lines of code it involves.
+- **How worth learning it is:** a big rating out of 10 (for example 7.4/10) with a colored label, from
+  *Skippable* to *Essential*, so you can tell at a glance where your time is best spent.
+- **What's new to you:** a "new" tag on concepts you've never applied, and a diamond on concepts you've
+  already mastered.
+- **You choose who does it:** flip each card's switch between **User** (you build it and learn it) and
+  **Agent** (Claude builds it), then send the plan to Claude.
+- **Live progress:** as steps are finished, their cards turn green, so you can watch the task come together
+  while you work.
+
+### The concepts card
+
+One click on **Concepts** opens a card over the page with everything you've learned, across every repo.
+
+- **Mastery progress:** each concept shows a diamond and how many of its three reviews you've completed
+  (for example 2/3). Three reviewed applications mark it mastered.
+- **Plain-English explanations:** open any concept to read what it is, in plain language.
+- **Where you used it:** see every repo and task where you applied each concept.
+- **By repository:** switch views to see each repo and the concepts you learned in it.
+- **Search and filter:** find any concept by name or narrow the list by category (frontend, backend,
+  testing and more).
+- **Needs review:** concepts with a review question you skipped are tagged so you can come back to them
+  with `/retain review`.
 
 ## Status
 
