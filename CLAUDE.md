@@ -12,6 +12,7 @@ The full design and build order live in `docs/`:
 
 - `docs/design-spec.md`: what Retainer is and how every part works. The source of truth for behavior.
 - `docs/build-plan.md`: epics, stories (S#.#), tasks, and the Decisions table (Q#). The source of truth for order and ownership.
+- `docs/concept-catalog.md`: the full seed catalog (310 concepts) the plugin uses. The source of truth for `catalog/seed.json`.
 
 Read the relevant story in `docs/build-plan.md` before starting any work. If the spec and the plan disagree,
 stop and ask; do not pick one silently.
@@ -39,7 +40,7 @@ stop and ask; do not pick one silently.
 ```text
 retainer/
 ├── .github/                 # CI workflow, issue/PR templates, SECURITY.md
-├── docs/                    # design spec + build plan
+├── docs/                    # design spec, build plan, concept catalog
 ├── shared/src/
 │   ├── types/               # Plan, Step, Concept, Application (the data contract)
 │   └── constants/           # thresholds, labels, colors

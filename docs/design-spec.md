@@ -39,7 +39,7 @@ Concepts come from a seed catalog plus AI-proposed additions, and each step's ra
 
 ### Catalog
 
-- **Seed list** of 150–250 core concepts. Each entry: slug ID, name, aliases, category tag (frontend, backend, testing, devops, data, AI/ML, security, tooling) and the four rubric scores. Example: `api-routing` with aliases "REST routes", "route handlers", category backend.
+- **Seed list** of 310 concepts (256 core, 54 lower-importance), kept in docs/concept-catalog.md and shipped as catalog/seed.json. The plugin uses this full catalog from the first working version. Each entry: slug ID, name, aliases, description, category tag (frontend, backend, testing, devops, data, AI/ML, security, tooling) and the four rubric scores. Example: `api-routing` with aliases "REST routes", "route handlers", category backend.
 - The seed list must cover **frontend fundamentals** (responsive layout, semantic HTML, accessibility, image optimization, static site structure), not only backend topics.
 - **No near-duplicates.** Each entry is clearly distinct from its neighbors ("React hooks" and "useEffect" cannot both exist).
 - **Granularity rule:** a concept is a specific skill you would plausibly use in 3+ different tasks within a year. "Responsive layout with flexbox/grid" passes; "the gap property" is too narrow; "frontend" is too broad. The step's overall theme is never a concept.
@@ -368,7 +368,7 @@ The plugin is a skill, slash commands, hooks, one Node script and a prebuilt Rea
 ```text
 retainer/
 ├── .github/                 # CI workflow, issue/PR templates, SECURITY.md
-├── docs/                    # design spec + build plan (Markdown exports)
+├── docs/                    # design spec, build plan, concept catalog
 ├── shared/                  # code used by both cli and web
 │   └── src/
 │       ├── types/           # Plan, Step, Concept, Application

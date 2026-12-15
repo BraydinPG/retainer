@@ -70,7 +70,7 @@ Phase 0 ends when an empty build passes CI and every story in this plan exists a
 ```text
 retainer/
 ├── .github/                 # CI workflow, issue/PR templates, SECURITY.md
-├── docs/                    # design spec + build plan (Markdown exports)
+├── docs/                    # design spec, build plan, concept catalog
 ├── shared/                  # code used by both cli and web
 │   └── src/
 │       ├── types/           # Plan, Step, Concept, Application (E2)
@@ -301,10 +301,10 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 4. `apply`, `complete`, `status`
 5. Unit tests for the rating math, including 9.8 + 0.5 + 0.3 → 10.0
 
-**S5.4 Starter catalog** `Agent` drafts, `Braydin` review · Q8, Q9 *Done when: about 40 concepts exist in the final format, enough to plan this project's own issues.*
+**S5.4 Seed catalog** `Agent` drafts, `Braydin` review · Q8, Q9 *Done when: all 310 concepts from docs/concept-catalog.md are in catalog/seed.json in the final format, and the plugin loads them.*
 
 1. Final slug format and category list
-2. About 40 concepts weighted toward this project (React, Node HTTP, file I/O, CLI design, testing)
+2. Convert the full concept catalog (docs/concept-catalog.md) to catalog/seed.json; no smaller starter subset
 3. Descriptions and rubric sub-scores for each (base scores are computed by the script)
 
 **S5.5 Minimal server and wait** `Braydin` · Q27 *Done when: the page loads a real plan, Send saves the choices, and the waiting command returns them.*
@@ -320,7 +320,7 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 
 1. Read the issue with `gh`; check `gh auth status` first
 2. Explore the repo and draft steps by the step breakdown rules
-3. Pick concepts directly from the starter catalog (no pipeline yet)
+3. Pick concepts directly from the seed catalog (no pipeline yet)
 4. Call `finalize`, start the server, open the browser, run `retain wait`
 5. Agent steps: normal execution, no teaching
 6. User steps: orientation, explanation, the user builds it, the three-level hint ladder
@@ -342,7 +342,7 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 
 ## Phase 3: Core engine
 
-Phase 3 ends when plans use the full catalog, the matching pipeline and the repo map, and every engineering principle is in the script. E6 and E9 can run in parallel with E7 → E8.
+Phase 3 ends when plans use the matching pipeline and the repo map, and every engineering principle is in the script. E6 and E9 can run in parallel with E7 → E8.
 
 ### E6 Script foundations `Braydin`
 
@@ -417,10 +417,10 @@ Each story is its own issue, so each principle becomes a User step Braydin plans
 
 Code lives in `cli/src/scoring/`; the seed list lives in `catalog/`.
 
-**S7.1 Full seed list** `Agent` drafts, `Braydin` review · Q8 *Done when: 150–250 concepts pass the duplicate check and cover every category, frontend included.*
+**S7.1 Seed list review** `Agent` drafts, `Braydin` review · Q8 *Done when: every concept in the seed catalog passes the duplicate check and Braydin has reviewed its description and scores.*
 
-1. Draft by category in batches, applying the granularity rule (used in 3+ tasks a year), each with a plain-English description and rubric scores
-2. Review each batch
+1. Use the catalog already drafted in docs/concept-catalog.md (310 concepts, each with aliases, a description and rubric scores)
+2. Review it category by category; edits go into the catalog doc and seed.json together
 3. Duplicate check script: flag concepts with overlapping names or aliases
 4. Confirm frontend fundamentals are covered
 
@@ -800,7 +800,7 @@ A full pass over this plan against the spec found 12 flaws; 8 are fixed in the s
 
 ### Risks to watch
 
-- **The skeleton writes `concepts.json` before the safeguards exist.** Data from early dogfooding could be messy. Mitigation: the starter catalog uses the final slug format, and S6.6 migrations can clean it up.
+- **The skeleton writes `concepts.json` before the safeguards exist.** Data from early dogfooding could be messy. Mitigation: the seed catalog uses the final slug format, and S6.6 migrations can clean it up.
 - **Hand-building E6 slows the path to a polished plugin.** That is the point, but expect Phase 3 to take the longest. E7–E9 can run alongside it as `Switch` work.
 - **Hook and timeout behavior depends on Claude Code.** If S5.1 shows a limit the spec didn't expect, update the spec before Phase 3, not during it.
 - **Cost and timing estimates are unvalidated.** S15.6 measures them; revisit the exploration budget if real plans run well over 20k input tokens.

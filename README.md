@@ -84,7 +84,7 @@ Early development. See the [build plan](docs/build-plan.md) for progress.
 ```text
 retainer/
 ├── .github/                 # CI workflow, issue/PR templates, SECURITY.md
-├── docs/                    # design spec + build plan
+├── docs/                    # design spec, build plan, concept catalog
 ├── shared/                  # code used by both cli and web
 │   └── src/
 │       ├── types/           # Plan, Step, Concept, Application
@@ -127,6 +127,7 @@ This map is updated in the same pull request as any folder change.
 
 - [Design spec](docs/design-spec.md): how every part of Retainer works
 - [Build plan](docs/build-plan.md): epics, stories and decisions, in build order
+- [Concept catalog](docs/concept-catalog.md): the 310 seed concepts the plugin uses, with aliases, descriptions and rubric scores
 
 ## License
 
