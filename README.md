@@ -15,7 +15,7 @@ Learn while AI helps you ship.
 
 ## Introduction
 
-Retainer is a Claude Code plugin that turns a GitHub issue into a step-by-step plan. For each step you
+Retainer is a Claude Code plugin that turns a GitHub issue into a visual step-by-step plan. For each step you
 choose who does it: **User** (you build it, and Retainer teaches the concept behind it) or **Agent**
 (Claude builds it). Every concept you apply is tracked across all your repos, from new, to applied,
 to reviewed, to mastered.
