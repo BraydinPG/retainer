@@ -44,7 +44,7 @@ Concepts come from a seed catalog plus AI-proposed additions, and each step's ra
 - **No near-duplicates.** Each entry is clearly distinct from its neighbors ("React hooks" and "useEffect" cannot both exist).
 - **Granularity rule:** a concept is a specific skill you would plausibly use in 3+ different tasks within a year. "Responsive layout with flexbox/grid" passes; "the gap property" is too narrow; "frontend" is too broad. The step's overall theme is never a concept.
 - **Base scores** are set when the list is written: AI drafts them, Braydin reviews them.
-- **Description:** every concept has a plain-English description of the general idea, not tied to any repo, written for someone new to it. Generated the first time the concept is used, then cached; not written up front.
+- **Description:** every concept has a plain-English description of the general idea, not tied to any repo, written for someone new to it. Seed concepts ship with a reviewed description written up front (agent drafts, Braydin reviews); concepts created during matching get one generated the first time they are taught, then cached.
 - **New concepts** are created only when nothing in the full catalog matches, and stored with `"source": "generated"`.
 - **Later:** generated concepts that appear often are promoted into the seed list. Each concept records how often it is matched (timesMatched), and retain usage lists the most, least and never-matched concepts so the catalog can be pruned.
 
@@ -85,10 +85,12 @@ Scored once when the concept enters the catalog: each criterion is a whole numbe
 
 | Criterion | Weight | Question |
 | --- | --- | --- |
-| Transferability | 30% | Does it apply beyond this repo? |
-| Durability | 25% | Will it still matter in 5 years? |
-| Debugging value | 25% | Does knowing it help fix things when they break? |
+| Transferability | 35% | Does it apply beyond this repo? |
+| Durability | 15% | Will it still matter in 5 years? |
+| Debugging value | 30% | Does knowing it help fix things when they break? |
 | Inverse AI-replaceability | 20% | Is it more than boilerplate the AI will always write? |
+
+Durability has the lightest weight because most concepts last, so it does little to tell an important concept from a trivial one. Debugging value and transferability separate them best.
 
 ### Step rating
 

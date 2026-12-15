@@ -305,7 +305,7 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 
 1. Final slug format and category list
 2. About 40 concepts weighted toward this project (React, Node HTTP, file I/O, CLI design, testing)
-3. Rubric sub-scores and base scores for each
+3. Descriptions and rubric sub-scores for each (base scores are computed by the script)
 
 **S5.5 Minimal server and wait** `Braydin` · Q27 *Done when: the page loads a real plan, Send saves the choices, and the waiting command returns them.*
 
@@ -419,7 +419,7 @@ Code lives in `cli/src/scoring/`; the seed list lives in `catalog/`.
 
 **S7.1 Full seed list** `Agent` drafts, `Braydin` review · Q8 *Done when: 150–250 concepts pass the duplicate check and cover every category, frontend included.*
 
-1. Draft by category in batches, applying the granularity rule (used in 3+ tasks a year)
+1. Draft by category in batches, applying the granularity rule (used in 3+ tasks a year), each with a plain-English description and rubric scores
 2. Review each batch
 3. Duplicate check script: flag concepts with overlapping names or aliases
 4. Confirm frontend fundamentals are covered
@@ -427,7 +427,7 @@ Code lives in `cli/src/scoring/`; the seed list lives in `catalog/`.
 **S7.2 Rubric and base score** · Q9 *Done when: every concept has stored sub-scores and a base score from the weighted formula, clamped to 0–10.*
 
 1. Sub-score scale
-2. Weighted formula (30 / 25 / 25 / 20), clamp, store
+2. Weighted formula (35 / 15 / 30 / 20), clamp, store
 
 **S7.3 Rating engine** · Q10 *Done when: ratings match the formula for every case in the tests, and mastered steps get none.*
 
@@ -438,11 +438,11 @@ Code lives in `cli/src/scoring/`; the seed list lives in `catalog/`.
 5. Table-driven tests including overflow and boundaries (2.9/3.0, 4.9/5.0, 6.9/7.0, 8.4/8.5)
 
 **S7.4 Concept descriptions**\
-*Done when: a description is created the first time a concept is taught, then reused.*
+*Done when: every seed concept ships with a reviewed description, and new concepts get one the first time they are taught, then reuse it.*
 
 1. `retain describe <id>` stores the text Claude supplies
 2. Length cap; description source flag
-3. Skill rule: generate only when a User step first teaches the concept
+3. Skill rule: generate a description only for concepts that have none, when a User step first teaches them
 
 **S7.5 Generated concepts** *Done when: new concepts are created only after a full-catalog check, with valid slugs.*
 
