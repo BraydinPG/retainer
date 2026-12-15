@@ -155,3 +155,19 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- Retainer ---
+# Retainer's own data (plan files, repo map, history)
+.retainer/
+
+# Built output copied into the plugin
+plugin/dist/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.idea/
+
+# Personal Claude Code settings and notes (not shared)
+.claude/settings.local.json
+CLAUDE.local.md
