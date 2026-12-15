@@ -1,0 +1,74 @@
+name: Story
+description: One story from the build plan (docs/build-plan.md)
+title: "S#.# "
+labels: ["story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One story = one issue. Copy the story's ID, owner, done-when check and tasks from `docs/build-plan.md`.
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owner
+      description: Who builds this story. Braydin stories are taught and reviewed, not written by Claude.
+      options:
+        - Agent
+        - Braydin
+        - Switch (decide per step)
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options:
+        - "0 · Repo and tooling"
+        - "1 · Data contract and frontend"
+        - "2 · Walking skeleton"
+        - "3 · Core engine"
+        - "4 · Teaching and learning loop"
+        - "5 · Hardening and release"
+    validations:
+      required: true
+  - type: input
+    id: epic
+    attributes:
+      label: Epic
+      placeholder: "E3"
+    validations:
+      required: true
+  - type: input
+    id: decisions
+    attributes:
+      label: Decisions
+      description: Q# entries from the Decisions table that apply, if any.
+      placeholder: "Q14, Q17"
+  - type: input
+    id: depends-on
+    attributes:
+      label: Depends on
+      description: Stories or issues that must be done first, if any.
+      placeholder: "S6.8 (#41)"
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: One sentence. The check that proves this story is finished.
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: Numbered tasks, with subtasks indented under them.
+      placeholder: |
+        1. Task
+            - Subtask
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else worth knowing.

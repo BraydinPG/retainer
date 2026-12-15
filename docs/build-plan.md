@@ -49,10 +49,14 @@ Phase 0 ends when an empty build passes CI and every story in this plan exists a
    - `.gitattributes` at the root: `* text=auto eol=lf`
    - `.editorconfig` at the root: indentation, line endings, final newline, trailing whitespace (Prettier reads it)
    - `.github/SECURITY.md`: how to report a vulnerability privately
-   - `.github/ISSUE_TEMPLATE/story.md`: story format with done when, tasks and owner
-   - `.github/pull_request_template.md`: story ID, tests pass, README map updated if folders changed
+   - `.github/ISSUE_TEMPLATE/story.yml`: issue form with owner and phase dropdowns, epic, decisions, depends on, and required done-when and tasks fields; applies the `story` label
+   - `.github/ISSUE_TEMPLATE/config.yml`: turns off blank issues and links security reports to private reporting
+   - `.github/pull_request_template.md`: story ID, `Closes #`, concepts practiced (optional), and a checklist (done when, typecheck/lint/test, tests, security rules, docs, README map)
    - Commit `package-lock.json` once it exists
-5. Set the branch strategy: `main` plus feature branches, merged by pull request
+5. Repo settings `Braydin`
+   - Create the `story` label
+   - Enable private vulnerability reporting (Settings → Code security)
+6. Set the branch strategy: `main` plus feature branches, merged by pull request
    - Protect `main`: require CI to pass before merge
 
 **S1.2 Monorepo layout** `Braydin` · Q3 *Done when: `npm run build` works from the root and produces an installable plugin folder.*
@@ -707,6 +711,8 @@ Also at release:
 
 - `.github/CONTRIBUTING.md`: how to propose concepts for the catalog (with the granularity rule), how to run tests, and the pull request checklist
 - `CHANGELOG.md` at the root: what changed in each version
+
+* `.github/SECURITY.md`: add a "Supported versions" section (only the latest release)
 
 **S16.2 Packaging and distribution** · Q1 *Done when: someone else can install the plugin by following the README.*
 
