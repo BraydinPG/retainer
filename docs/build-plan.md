@@ -13,7 +13,7 @@ Build in six phases, frontend first, then a minimal working plugin; from Phase 3
   - `Agent`: Claude builds it. All styling and frontend.
   - `You`: you build it by hand. The data contract, every engineering principle, and the plugin's manifest, skill, commands and hooks.
   - `Switch`: decided per step on the steps page, once the plugin works (Phase 3 on).
-- **Decisions** are recorded in the Decisions section; stories cite them as Q#. A story's own tag overrides its epic's tag.
+- **Decisions** are recorded in the Decisions section; stories cite them as Q#. A story's own tag overrides its epic's tag. Until the plugin works (Phases 0–2), CLAUDE.md applies the same teaching rules: on You stories Claude explains, reviews and follows the hint ladder instead of writing your code.
 - **Unit tests** belong to each story's *done when*, not to a later phase.
 - **Order inside a phase** follows the story numbers unless a story says otherwise.
 
@@ -289,7 +289,7 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 2. `/retain help` as fixed text
 3. Dev workflow: build, install the built copy, reinstall after changes, so you never edit the copy that is running
 
-**S5.3 Minimal `retain` script** · Q27 *Done when: `finalize`, `apply`, `complete` and `status` work end to end on real files.*
+**S5.3 Minimal `retain` script** `You` · Q27 *Done when: `finalize`, `apply`, `complete` and `status` work end to end on real files.*
 
 1. Command router in `cli/src/index.ts` with a JSON in/out contract (stdin, stdout, stderr), no dependencies
 2. Storage module in `cli/src/storage/` that every read and write goes through; plain reads and writes for now, hardened in place by E6
@@ -303,7 +303,7 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 2. About 40 concepts weighted toward this project (React, Node HTTP, file I/O, CLI design, testing)
 3. Rubric sub-scores and base scores for each
 
-**S5.5 Minimal server and wait** · Q27 *Done when: the page loads a real plan, Send saves the choices, and the waiting command returns them.*
+**S5.5 Minimal server and wait** `You` · Q27 *Done when: the page loads a real plan, Send saves the choices, and the waiting command returns them.*
 
 1. `cli/src/server/index.ts`: bind to `127.0.0.1` only, from day one
 2. `cli/src/server/middleware/`: Host check (localhost or 127.0.0.1 only) and token check (random token in the URL, required on the save request)

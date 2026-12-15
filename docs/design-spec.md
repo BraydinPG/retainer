@@ -531,7 +531,7 @@ Tokens are spent only on planning and on teaching User steps; everything else co
 
 ## Scope
 
-Version 1 is GitHub issues end to end; everything else waits until testing shows it is needed. The build plan sequences v1 in six phases: repo and tooling, data contract and frontend, walking skeleton, core engine, teaching and learning loop, then hardening and release.
+Version 1 is GitHub issues end to end; everything else waits until testing shows it is needed. The build plan sequences v1 in six phases: repo and tooling, data contract and frontend, walking skeleton, core engine, teaching and learning loop, then hardening and release. From Phase 3 on, Retainer is built with Retainer: every story is planned with /retain plan and its User/Agent switches. Before that, the repo's CLAUDE.md applies the same teaching rules. The developer builds the data contract, the skeleton script and server, every engineering principle, and the plugin's manifest, skill, commands and hooks; the frontend is built by the agent.
 
 **In v1**
 
