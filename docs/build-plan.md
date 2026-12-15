@@ -6,14 +6,14 @@ Every epic, story, task and subtask to build Retainer from an empty repo to the 
 
 ## How to use this plan
 
-Build in six phases, frontend first, then a minimal working plugin; from Phase 3 on, every story is a GitHub issue you run through `/retain plan` yourself.
+Build in six phases, frontend first, then a minimal working plugin; from Phase 3 on, every story is a GitHub issue Braydin runs through `/retain plan` himself.
 
 - **Hierarchy:** Epic (E#) → Story (S#.#, one GitHub issue, with a *done when* check) → Task (numbered) → Subtask (indented).
 - **Owner tags:**
   - `Agent`: Claude builds it. All styling and frontend.
-  - `You`: you build it by hand. The data contract, every engineering principle, and the plugin's manifest, skill, commands and hooks.
+  - `Braydin`: Braydin builds it by hand. The data contract, every engineering principle, and the plugin's manifest, skill, commands and hooks.
   - `Switch`: decided per step on the steps page, once the plugin works (Phase 3 on).
-- **Decisions** are recorded in the Decisions section; stories cite them as Q#. A story's own tag overrides its epic's tag. Until the plugin works (Phases 0–2), CLAUDE.md applies the same teaching rules: on You stories Claude explains, reviews and follows the hint ladder instead of writing your code.
+- **Decisions** are recorded in the Decisions section; stories cite them as Q#. A story's own tag overrides its epic's tag. Until the plugin works (Phases 0–2), CLAUDE.md applies the same teaching rules: on Braydin stories Claude explains, reviews and follows the hint ladder instead of writing Braydin's code.
 - **Unit tests** belong to each story's *done when*, not to a later phase.
 - **Order inside a phase** follows the story numbers unless a story says otherwise.
 
@@ -24,9 +24,9 @@ From Phase 3 on, the plugin builds the rest of itself. Each phase ends at a gate
 | Phase | Epics | Gate |
 | --- | --- | --- |
 | 0 · Repo and tooling | E1 | CI green on an empty build |
-| 1 · Data contract and frontend | E2 (you), E3, E4 (agent) | Screens render fixture data |
+| 1 · Data contract and frontend | E2 (Braydin), E3, E4 (agent) | Screens render fixture data |
 | 2 · Walking skeleton | E5 | First real plan on this repo |
-| 3 · Core engine | E6 (you), E7, E8, E9 | Plans use catalog + pipeline |
+| 3 · Core engine | E6 (Braydin), E7, E8, E9 | Plans use catalog + pipeline |
 | 4 · Teaching and learning loop | E10, E11, E12, E13 | A concept reaches mastery |
 | 5 · Hardening and release | E14, E15, E16 | Final acceptance test passes |
 
@@ -38,7 +38,7 @@ Phase 0 ends when an empty build passes CI and every story in this plan exists a
 
 ### E1 Repo and tooling
 
-**S1.1 Create the repository** `You` · Q5 *Done when: the repo is on GitHub with a README, license and .gitignore, and `main` takes changes only through pull requests.*
+**S1.1 Create the repository** `Braydin` · Q5 *Done when: the repo is on GitHub with a README, license and .gitignore, and `main` takes changes only through pull requests.*
 
 1. Create the `retainer` repo on GitHub (object format SHA-1 for compatibility)
 2. Add a README stub (table of contents and a short introduction) and the MIT license `Agent`
@@ -55,7 +55,7 @@ Phase 0 ends when an empty build passes CI and every story in this plan exists a
 5. Set the branch strategy: `main` plus feature branches, merged by pull request
    - Protect `main`: require CI to pass before merge
 
-**S1.2 Monorepo layout** `You` · Q3 *Done when: `npm run build` works from the root and produces an installable plugin folder.*
+**S1.2 Monorepo layout** `Braydin` · Q3 *Done when: `npm run build` works from the root and produces an installable plugin folder.*
 
 1. Create the folder layout below; folder names inside `plugin/` are confirmed by the S5.1 spike
 2. Root `package.json` with workspaces (`shared`, `cli`, `web`) and scripts: `build`, `test`, `lint`, `typecheck` `Agent`
@@ -121,9 +121,9 @@ Controllers live inside the files of `cli/src/server/routes/` and `cli/src/comma
 2. Matrix: Linux, macOS and Windows on every pull request
 3. `npm audit` step
 
-**S1.6 Backlog as GitHub issues** `Agent` drafts, `You` review *Done when: every story in this plan is an issue with epic, phase and owner labels, grouped into one milestone per phase.*
+**S1.6 Backlog as GitHub issues** `Agent` drafts, `Braydin` review *Done when: every story in this plan is an issue with epic, phase and owner labels, grouped into one milestone per phase.*
 
-1. Create labels: `epic:E#`, `phase:#`, `owner:agent|you|switch`
+1. Create labels: `epic:E#`, `phase:#`, `owner:agent|braydin|switch`
 2. Create one milestone per phase
 3. Create one issue per story through `gh`, with its *done when*, tasks and subtasks as the body
 4. Review titles and order
@@ -132,7 +132,7 @@ Controllers live inside the files of `cli/src/server/routes/` and `cli/src/comma
 
 Phase 1 ends when the steps page and the concepts card render fixture data with every state and animation, reading only through the data adapter.
 
-### E2 Data contract `You`
+### E2 Data contract `Braydin`
 
 Types live in `shared/src/types` and constants in `shared/src/constants`, imported by both `cli/` and `web/`, so the two can never drift apart.
 
@@ -161,7 +161,7 @@ Types live in `shared/src/types` and constants in `shared/src/constants`, import
 **S2.4 Data adapter**\
 *Done when: the web app reads and writes only through the adapter, backed by fixtures.*
 
-1. Interface in `web/src/adapter/`: `getPlan()`, `getConcepts()`, `sendPlan(choices)`, `getState()` `You`
+1. Interface in `web/src/adapter/`: `getPlan()`, `getConcepts()`, `sendPlan(choices)`, `getState()` `Braydin`
 2. Fixture-backed implementation in `web/src/adapter/` `Agent`
 
 ### E3 Steps page `Agent`
@@ -271,7 +271,7 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 
 ### E5 Walking skeleton
 
-**S5.1 Platform spike (run during Phase 1)** `You`\
+**S5.1 Platform spike (run during Phase 1)** `Braydin`\
 *Done when: a short findings note in the repo answers each question below with a working example.*
 
 1. Plugin layout and manifest load from a local folder
@@ -282,14 +282,14 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 6. Longest a blocking command can run before it times out, and what Claude sees when it does
 7. Note any design in the spec these findings change
 
-**S5.2 Plugin shell and dev install** `You`\
+**S5.2 Plugin shell and dev install** `Braydin`\
 *Done when: the plugin installs locally from build output and `/retain help` prints the command list.*
 
 1. In `plugin/`: manifest in `.claude-plugin/`, `skills/retain/SKILL.md` stub, `commands/`, `hooks/`
 2. `/retain help` as fixed text
-3. Dev workflow: build, install the built copy, reinstall after changes, so you never edit the copy that is running
+3. Dev workflow: build, install the built copy, reinstall after changes, so Braydin never edits the copy that is running
 
-**S5.3 Minimal `retain` script** `You` · Q27 *Done when: `finalize`, `apply`, `complete` and `status` work end to end on real files.*
+**S5.3 Minimal `retain` script** `Braydin` · Q27 *Done when: `finalize`, `apply`, `complete` and `status` work end to end on real files.*
 
 1. Command router in `cli/src/index.ts` with a JSON in/out contract (stdin, stdout, stderr), no dependencies
 2. Storage module in `cli/src/storage/` that every read and write goes through; plain reads and writes for now, hardened in place by E6
@@ -297,13 +297,13 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 4. `apply`, `complete`, `status`
 5. Unit tests for the rating math, including 9.8 + 0.5 + 0.3 → 10.0
 
-**S5.4 Starter catalog** `Agent` drafts, `You` review · Q8, Q9 *Done when: about 40 concepts exist in the final format, enough to plan this project's own issues.*
+**S5.4 Starter catalog** `Agent` drafts, `Braydin` review · Q8, Q9 *Done when: about 40 concepts exist in the final format, enough to plan this project's own issues.*
 
 1. Final slug format and category list
 2. About 40 concepts weighted toward this project (React, Node HTTP, file I/O, CLI design, testing)
 3. Rubric sub-scores and base scores for each
 
-**S5.5 Minimal server and wait** `You` · Q27 *Done when: the page loads a real plan, Send saves the choices, and the waiting command returns them.*
+**S5.5 Minimal server and wait** `Braydin` · Q27 *Done when: the page loads a real plan, Send saves the choices, and the waiting command returns them.*
 
 1. `cli/src/server/index.ts`: bind to `127.0.0.1` only, from day one
 2. `cli/src/server/middleware/`: Host check (localhost or 127.0.0.1 only) and token check (random token in the URL, required on the save request)
@@ -312,7 +312,7 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 5. `retain wait`: blocks until choices are saved or a single timeout passes; prints the choices
 6. Swap the web adapter from fixtures to the server
 
-**S5.6 Minimal skill with `/retain plan` and `/retain load`** `You` write, Claude reviews · Q25 *Done when: Claude can plan an issue, wait for Send, and walk through the chosen steps.*
+**S5.6 Minimal skill with `/retain plan` and `/retain load`** `Braydin` writes, Claude reviews · Q25 *Done when: Claude can plan an issue, wait for Send, and walk through the chosen steps.*
 
 1. Read the issue with `gh`; check `gh auth status` first
 2. Explore the repo and draft steps by the step breakdown rules
@@ -330,7 +330,7 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 2. `shared/` and `cli/` compiled into `plugin/` · Q2
 3. Version stamp in the manifest
 
-**S5.8 First dogfood run** `You` *Done when: a real Phase 3 issue goes through plan → page → Send → steps, with one User step applied in `concepts.json`.*
+**S5.8 First dogfood run** `Braydin` *Done when: a real Phase 3 issue goes through plan → page → Send → steps, with one User step applied in `concepts.json`.*
 
 1. Run `/retain plan` on a Phase 3 issue
 2. Note every rough edge as a new issue
@@ -340,9 +340,9 @@ Phase 2 ends when `/retain plan` runs on a real issue in this repo, the page ope
 
 Phase 3 ends when plans use the full catalog, the matching pipeline and the repo map, and every engineering principle is in the script. E6 and E9 can run in parallel with E7 → E8.
 
-### E6 Script foundations `You`
+### E6 Script foundations `Braydin`
 
-Each story is its own issue, so each principle becomes a User step you plan with the plugin. Each one upgrades the S5.3 router and storage module (cli/src/index.ts and cli/src/storage/) in place.
+Each story is its own issue, so each principle becomes a User step Braydin plans with the plugin. Each one upgrades the S5.3 router and storage module (cli/src/index.ts and cli/src/storage/) in place.
 
 **S6.1 CLI polish**\
 *Done when: every command has help text, documented exit codes, actionable errors and a `--debug` flag.*
@@ -413,7 +413,7 @@ Each story is its own issue, so each principle becomes a User step you plan with
 
 Code lives in `cli/src/scoring/`; the seed list lives in `catalog/`.
 
-**S7.1 Full seed list** `Agent` drafts, `You` review · Q8 *Done when: 150–250 concepts pass the duplicate check and cover every category, frontend included.*
+**S7.1 Full seed list** `Agent` drafts, `Braydin` review · Q8 *Done when: 150–250 concepts pass the duplicate check and cover every category, frontend included.*
 
 1. Draft by category in batches, applying the granularity rule (used in 3+ tasks a year)
 2. Review each batch
@@ -532,9 +532,9 @@ Code lives in `cli/src/server/`: `index.ts` for startup and port selection, `mid
 2. Stop on abandon, plan completion, or 2 hours idle
 3. Restart automatically when a command needs the page
 
-### E11 Skill, commands and teaching `You`
+### E11 Skill, commands and teaching `Braydin`
 
-You write every instruction file in plugin/skills/retain/ and plugin/commands/; Claude reviews each draft, and the S15.4 eval set shows whether the instructions work.
+Braydin writes every instruction file in plugin/skills/retain/ and plugin/commands/; Claude reviews each draft, and the S15.4 eval set shows whether the instructions work.
 
 **S11.1 SKILL.md structure**\
 *Done when: core rules fit in the main file and details live in reference files loaded only when needed.*
@@ -578,7 +578,7 @@ You write every instruction file in plugin/skills/retain/ and plugin/commands/; 
 
 **S11.8 `/retain review` and `/retain concepts`** · Q12, Q16 *Done when: `/retain review` asks queued review questions in the CLI, and `/retain concepts` opens the page at the concepts card with no plan needed.*
 
-### E12 Hooks `You`
+### E12 Hooks `Braydin`
 
 Hook config and scripts live in `plugin/hooks/`; scripts call the `retain` CLI instead of reading data files themselves.
 
@@ -665,7 +665,7 @@ Phase 5 ends when the final acceptance test passes on a clean machine. Security 
 
 ### E15 Testing and evaluation
 
-**S15.1 Script test coverage** `You` *Done when: every script command and principle has unit tests, and coverage is reported in CI.*
+**S15.1 Script test coverage** `Braydin` *Done when: every script command and principle has unit tests, and coverage is reported in CI.*
 
 **S15.2 Web interaction tests** `Agent` *Done when: switch, Send, focus card open/close and search have component tests.*
 
@@ -681,7 +681,7 @@ Phase 5 ends when the final acceptance test passes on a clean machine. Security 
 
 **S15.6 Cost validation** `Switch` *Done when: measured tokens per plan are recorded and compared with the estimates (about 10–20k input, 2–3k output).*
 
-**S15.7 Windows check** `You` · Q6 *Done when: install, plan, Send and commit detection work on Windows.*
+**S15.7 Windows check** `Braydin` · Q6 *Done when: install, plan, Send and commit detection work on Windows.*
 
 ### E16 Release and final acceptance
 
@@ -710,9 +710,9 @@ Also at release:
 
 **S16.2 Packaging and distribution** · Q1 *Done when: someone else can install the plugin by following the README.*
 
-**S16.3 Versioning and upgrade test** `You` *Done when: the release uses semantic versioning and an upgrade from the previous version migrates data with no loss.*
+**S16.3 Versioning and upgrade test** `Braydin` *Done when: the release uses semantic versioning and an upgrade from the previous version migrates data with no loss.*
 
-**S16.4 Final acceptance test** `You` *Done when: every item below passes on a clean machine, on a real issue in a repo other than this one.*
+**S16.4 Final acceptance test** `Braydin` *Done when: every item below passes on a clean machine, on a real issue in a repo other than this one.*
 
 Prepare first: a small test repo with three issues that share one concept, so mastery can be reached in one session.
 
@@ -725,7 +725,7 @@ Prepare first: a small test repo with three issues that share one concept, so ma
 - [ ] A User step gives orientation, explanation and all three hint levels on request
 - [ ] A commit triggers a review question; "later" queues it as Needs review; answering it later marks reviewed
 - [ ] The concept appears in the concepts card with its repo and task; Repositories view and search work
-- [ ] Three reviewed applications mark a concept mastered; its next step shows the diamond, and Claude asks how you'd apply it
+- [ ] Three reviewed applications mark a concept mastered; its next step shows the diamond, and Claude asks how the user would apply it
 - [ ] `/retain replan` keeps completed steps; `/retain abandon` keeps history
 - [ ] Restarting Claude Code shows the status line
 - [ ] No Send for 30 minutes gives the stop message; `/retain load` resumes
@@ -739,7 +739,7 @@ All 28 open questions are decided; stories cite them as Q#.
 
 | # | Question | Decision | Stories |
 | --- | --- | --- | --- |
-| Q1 | Distribution | Your own GitHub repo doubles as the plugin marketplace; local install during development | S16.2 |
+| Q1 | Distribution | Braydin's own GitHub repo doubles as the plugin marketplace; local install during development | S16.2 |
 | Q2 | Script and server language | TypeScript, compiled; ship only the JavaScript output | S1.3, S5.7 |
 | Q3 | Minimum Node version | Node 22 LTS or newer | S1.2 |
 | Q4 | Test framework | Vitest for both `cli/` and `web/` (dev-only, never shipped) | S1.4 |
@@ -765,7 +765,7 @@ All 28 open questions are decided; stories cite them as Q#.
 | Q24 | Theme | Dark only | S3.1 |
 | Q25 | `gh` missing or signed out | Check `gh auth status`; print how to fix it and stop | S5.6 |
 | Q26 | Issue-changed check | 2-second timeout at session start, skipped silently on failure | S12.2 |
-| Q27 | Skeleton ownership | You write the skeleton script and server with the final structure (one router, one storage module) from day one; E6 hardens the same code. No throwaway skeleton | S5.3, S5.5 |
+| Q27 | Skeleton ownership | Braydin writes the skeleton script and server with the final structure (one router, one storage module) from day one; E6 hardens the same code. No throwaway skeleton | S5.3, S5.5 |
 | Q28 | Deleting history | The README documents where data lives and how to delete it | S16.1 |
 
 ## Plan review
@@ -780,7 +780,7 @@ A full pass over this plan against the spec found 12 flaws; 8 are fixed in the s
 | Platform unknowns (hooks, blocking wait, plugin layout) could change the frontend's Send flow | S5.1 spike runs during Phase 1, not after it |
 | The skeleton server would accept writes with no protection until Phase 5 | S5.5 binds to 127.0.0.1, requires the token and checks the Host header from day one |
 | Skill behavior had no checks until Phase 5 | S15.4 eval set starts in Phase 3 |
-| Editing the plugin while it runs could break the session you're building with | S5.2 dev workflow: always install a built copy, never edit the running one |
+| Editing the plugin while it runs could break the session Braydin is building with | S5.2 dev workflow: always install a built copy, never edit the running one |
 | Mastery needs three applications, which could stall the Phase 4 gate and the final test | A prepared test repo with three issues sharing one concept |
 | The matching pipeline's repo-history signal depends on stable repo identity | S8.1 notes its dependency on S6.8 |
 | Open questions that shape the frontend were not all flagged as early | All open questions are decided in the Decisions section |

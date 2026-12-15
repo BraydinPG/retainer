@@ -18,21 +18,21 @@ stop and ask; do not pick one silently.
 
 ## How we work
 
-- **One story per session.** The user names a story ID ("Do S3.2"). Work only on that story's tasks and
+- **One story per session.** Braydin names a story ID ("Do S3.2"). Work only on that story's tasks and
   stop when its *done when* check passes.
-- **Respect the owner tag on every story.** This project is also how the user is learning.
+- **Respect the owner tag on every story.** This project is also how Braydin is learning.
   - `Agent`: you build it.
-  - `You`: **the user builds it.** Do not write the code. Explain the concept, point to where things go,
-    review what they write, and answer questions. If they are stuck, follow the hint ladder:
+  - `Braydin`: **Braydin builds it.** Do not write the code. Explain the concept, point to where things go,
+    review what he writes, and answer questions. If he is stuck, follow the hint ladder:
     1. Restate the goal and point to where to look
     2. Show the shape of the solution (pseudocode)
-    3. Give code in small chunks, each with a plain explanation, only when they ask
-  - `Switch`: ask the user whether this step is User or Agent before starting.
+    3. Give code in small chunks, each with a plain explanation, only when he asks
+  - `Switch`: ask Braydin whether this step is User or Agent before starting.
   - A story's own tag overrides its epic's tag.
 - **Never approve broken or insecure code to keep momentum.** Flag it, explain why, and help fix it.
 - **Explain what you did.** After finishing an Agent story, summarize what changed and why in a few lines,
-  so the user can follow the codebase they will be working in.
-- Do not edit `docs/` unless the user asks.
+  so Braydin can follow the codebase he will be working in.
+- Do not edit `docs/` unless Braydin asks.
 
 ## Project structure
 
@@ -109,7 +109,7 @@ Run `typecheck`, `lint` and `test` before saying a story is done.
 ## Git
 
 - Work on a feature branch named after the story (`s3-2-step-card`). Never commit directly to `main`.
-- Commit only when the user asks. Never push, force-push or rewrite history.
+- Commit only when Braydin asks. Never push, force-push or rewrite history.
 - Commit messages start with the story ID: `S3.2: add step card variants`.
 
 ## Design notes for frontend work (Agent stories)

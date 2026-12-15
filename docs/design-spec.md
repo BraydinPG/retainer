@@ -43,7 +43,7 @@ Concepts come from a seed catalog plus AI-proposed additions, and each step's ra
 - The seed list must cover **frontend fundamentals** (responsive layout, semantic HTML, accessibility, image optimization, static site structure), not only backend topics.
 - **No near-duplicates.** Each entry is clearly distinct from its neighbors ("React hooks" and "useEffect" cannot both exist).
 - **Granularity rule:** a concept is a specific skill you would plausibly use in 3+ different tasks within a year. "Responsive layout with flexbox/grid" passes; "the gap property" is too narrow; "frontend" is too broad. The step's overall theme is never a concept.
-- **Base scores** are set when the list is written: AI drafts them, the developer reviews them.
+- **Base scores** are set when the list is written: AI drafts them, Braydin reviews them.
 - **Description:** every concept has a plain-English description of the general idea, not tied to any repo, written for someone new to it. Generated the first time the concept is used, then cached; not written up front.
 - **New concepts** are created only when nothing in the full catalog matches, and stored with `"source": "generated"`.
 - **Later:** generated concepts that appear often are promoted into the seed list.
@@ -343,7 +343,7 @@ The plugin is a skill, slash commands, hooks, one Node script and a prebuilt Rea
 
 | Part | Choice | Notes |
 | --- | --- | --- |
-| Plugin pieces | Manifest, skill (SKILL.md + reference files), slash commands, hooks | Written by the developer; instructions load only when a plan is active |
+| Plugin pieces | Manifest, skill (SKILL.md + reference files), slash commands, hooks | Written by Braydin; instructions load only when a plan is active |
 | Language | TypeScript, compiled; only the JavaScript output ships | Node 22 LTS or newer |
 | Shared types | `shared/` package | Types and constants imported by both the script and the web app |
 | Frontend | React + Motion, built with Vite | Shipped as static files; layout and exit animations, components, state |
@@ -357,7 +357,7 @@ The plugin is a skill, slash commands, hooks, one Node script and a prebuilt Rea
 | Distribution | Public GitHub repo, MIT license, doubling as the plugin marketplace | Local install of a built copy during development |
 
 - The script checks that Node is installed and prints a clear message if not.
-- The frontend is built once by the developer. Users only get the output.
+- The frontend is built once by Braydin. Users only get the output.
 - **Dev workflow:** install a built copy of the plugin and reinstall after changes; never edit the copy that is running.
 - **README:** table of contents; an introduction covering what Retainer is, why it exists, how it works and what it tracks, with a screenshot or GIF; install; commands; the project structure map; where data lives, privacy and deletion; removal. Metrics come only from what the plugin records.
 
@@ -484,7 +484,7 @@ A **turn** is one round: the user sends a message, Claude works and replies. Exa
 
 ## Engineering principles
 
-The developer builds everything in this section by hand, for practice, along with the plugin's manifest, skill, commands and hooks; Claude may explain and review but does not write them. The skeleton script starts with its final structure (one command router, one storage module), so each principle upgrades that code in place and nothing is thrown away.
+Braydin builds everything in this section by hand, for practice, along with the plugin's manifest, skill, commands and hooks; Claude may explain and review but does not write them. The skeleton script starts with its final structure (one command router, one storage module), so each principle upgrades that code in place and nothing is thrown away.
 
 1. **The script is the only gateway.** A small CLI with JSON in and JSON out. Hooks, server and skill all go through it. It is the most heavily unit-tested module, especially the scoring math. Every command has help text, documented exit codes, actionable errors and a --debug flag.
 2. **Validate on read, not just on write.** Validators are hand-written; a file that fails validation is backed up and reported, never crashes the plugin. Tests run the validators on the shared fixtures to catch drift from the TypeScript types.
@@ -531,7 +531,7 @@ Tokens are spent only on planning and on teaching User steps; everything else co
 
 ## Scope
 
-Version 1 is GitHub issues end to end; everything else waits until testing shows it is needed. The build plan sequences v1 in six phases: repo and tooling, data contract and frontend, walking skeleton, core engine, teaching and learning loop, then hardening and release. From Phase 3 on, Retainer is built with Retainer: every story is planned with /retain plan and its User/Agent switches. Before that, the repo's CLAUDE.md applies the same teaching rules. The developer builds the data contract, the skeleton script and server, every engineering principle, and the plugin's manifest, skill, commands and hooks; the frontend is built by the agent.
+Version 1 is GitHub issues end to end; everything else waits until testing shows it is needed. The build plan sequences v1 in six phases: repo and tooling, data contract and frontend, walking skeleton, core engine, teaching and learning loop, then hardening and release. From Phase 3 on, Retainer is built with Retainer: every story is planned with /retain plan and its User/Agent switches. Before that, the repo's CLAUDE.md applies the same teaching rules. Braydin builds the data contract, the skeleton script and server, every engineering principle, and the plugin's manifest, skill, commands and hooks; the frontend is built by the agent.
 
 **In v1**
 
