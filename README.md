@@ -48,8 +48,10 @@ Your task, laid out as a flow of connected cards on a dark canvas, one card per 
 
 - **The whole task at a glance:** cards are linked in order like a flow diagram, so you can see where you
   are and what's coming next.
-- **What each step teaches:** every card shows its step number ("2 of 6"), its title, the concept it teaches,
-  a short description, and roughly how many lines of code it involves.
+- **What each step teaches:** every card shows its step number ("2 of 6"), its title, the concept it teaches
+  with its category (frontend, backend, testing and so on), a short description, and roughly how many lines
+  of code it involves. If there's an area you don't want to learn right now, those steps are easy to spot and
+  hand to the agent.
 - **How worth learning it is:** a big rating out of 10 (for example 7.4/10) with a colored label, from
   *Skippable* to *Essential*, so you can tell at a glance where your time is best spent.
 - **What's new to you:** a "new" tag on concepts you've never applied, and a diamond on concepts you've

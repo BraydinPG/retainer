@@ -50,7 +50,7 @@ Phase 0 ends when an empty build passes CI and every story in this plan exists a
    - `.editorconfig` at the root: indentation, line endings, final newline, trailing whitespace (Prettier reads it)
    - `.github/SECURITY.md`: how to report a vulnerability privately
    - `.github/ISSUE_TEMPLATE/story.yml`: issue form with owner and phase dropdowns, epic, decisions, depends on, and required done-when and tasks fields; applies the `story` label
-   - `.github/ISSUE_TEMPLATE/config.yml`: turns off blank issues and links security reports to private reporting
+   - `.github/ISSUE_TEMPLATE/config.yml`: turns off blank issues (GitHub adds its own private security-report entry)
    - `.github/pull_request_template.md`: story ID, `Closes #`, concepts practiced (optional), and a checklist (done when, typecheck/lint/test, tests, security rules, docs, README map)
    - Commit `package-lock.json` once it exists
 5. Repo settings `Braydin`
@@ -152,7 +152,7 @@ Types live in `shared/src/types` and constants in `shared/src/constants`, import
 *Done when: types for `concepts.json` compile and the fixture concepts file type-checks against them.*
 
 1. `ConceptsFile`: version, concepts, applications, pending reviews
-2. `Concept`: ID, name, aliases, category, rubric sub-scores, base score, description, description source, source (`seed` | `generated`)
+2. `Concept`: ID, name, aliases, category, rubric sub-scores, base score, description, description source, times matched, source (`seed` | `generated`)
 3. `Application`: repo ID, repo name, issue, task title, step ID, step title, concept ID, applied time, reviewed, reviewed time
 4. Derived values, documented: mastery = distinct reviewed applications (3 = mastered); "new" = no applications
 
@@ -182,7 +182,7 @@ Code lives in `web/src/`: shared UI in `components/`, this epic's pieces in `fea
 **S3.2 Step card**\
 *Done when: all four card variants match the card anatomy in the spec.*
 
-1. Layout: "X of Y" top left; title then concept on the left; pill or diamond top right; rating on the right; description under both; "\~X lines of code" bottom left; switch bottom right
+1. Layout: "X of Y" top left; title, then concept with its category tag, on the left; pill or diamond top right; rating on the right; description under both; "\~X lines of code" bottom left; switch bottom right
    - Consistent padding between the title block and the rating
    - Title and concept on one line, two at most; card width follows content
 2. Description truncates with "…more" and expands with a layout animation
@@ -449,6 +449,13 @@ Code lives in `cli/src/scoring/`; the seed list lives in `catalog/`.
 1. Check the full catalog by name and alias before creating
 2. Slug validation (`^[a-z0-9-]{2,48}$`)
 3. Stored with `"source": "generated"`
+
+**S7.6 Concept usage tracking**\
+*Done when: every finalize increments each picked concept's match count, and `retain usage` lists the most, least and never-matched concepts.*
+
+1. `timesMatched` per concept in `concepts.json`, incremented by `retain finalize`
+2. `retain usage`: most and least matched concepts, and concepts never matched
+3. After a few months of real use, review the counts: merge, drop or split concepts accordingly
 
 ### E8 Matching pipeline `Switch`
 

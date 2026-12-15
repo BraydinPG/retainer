@@ -115,6 +115,7 @@ Run `typecheck`, `lint` and `test` before saying a story is done.
 ## Design notes for frontend work (Agent stories)
 
 Dark theme only, grainy dark gradient background, floating dark cards with subtle hover tilt (max ~6°),
-Agent switch in space purple (~`#7C5CFF`), User switch in electric blue, threshold colors from
+each card shows its concept's category tag, Agent switch in space purple (~`#7C5CFF`), User switch in
+electric blue, threshold colors from
 `shared/src/constants`. Respect `prefers-reduced-motion`. Full details: "Steps page UI" and
 "Concepts focus card" in `docs/design-spec.md`.

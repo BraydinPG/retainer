@@ -46,7 +46,7 @@ Concepts come from a seed catalog plus AI-proposed additions, and each step's ra
 - **Base scores** are set when the list is written: AI drafts them, Braydin reviews them.
 - **Description:** every concept has a plain-English description of the general idea, not tied to any repo, written for someone new to it. Generated the first time the concept is used, then cached; not written up front.
 - **New concepts** are created only when nothing in the full catalog matches, and stored with `"source": "generated"`.
-- **Later:** generated concepts that appear often are promoted into the seed list.
+- **Later:** generated concepts that appear often are promoted into the seed list. Each concept records how often it is matched (timesMatched), and retain usage lists the most, least and never-matched concepts so the catalog can be pruned.
 
 ### Matching pipeline
 
@@ -121,7 +121,7 @@ One step = one concept + one committable result, so step, concept and commit bou
 
 ### Rules
 
-1. **One main concept per step.** If two concepts are both strong (each would score 5.0+ and both are central), split the step. If the second is minor, keep one step and show the stronger concept.
+1. **One main concept per step.** If two concepts are both strong (each would score 5.0+ and both are core to the step, not supporting or incidental), split the step. If the second is minor, keep one step and show the stronger concept.
 2. **Every step ends in a working, committable state.** The app runs and existing tests pass. Never split in a way that leaves the repo broken halfway, even to separate concepts.
 3. **Ordered by dependency.** Each step relies only on earlier steps, usually data → logic → API → UI → polish. Orientation in a User step explains what earlier Agent steps set up.
 4. **Size target: about 10–60 lines**, 15–45 minutes for a user. Over \~80 estimated lines → split. Under \~5 lines with no meaningful concept → fold into a neighboring step.
@@ -232,7 +232,7 @@ The steps page is a dark, grainy canvas of floating dark cards linked as a flow 
 | Position | Content |
 | --- | --- |
 | Top left | "X of Y" |
-| Left, under it | Step title, then concept |
+| Left, under it | Step title, then concept with its category tag (frontend, backend and so on), so steps in an area the user doesn't want to learn are easy to spot and skip |
 | Top right | "(new)" pill, diamond (mastered), or nothing (in progress) |
 | Right | Rating, big and bold (e.g. 6.2/10), with the threshold word under it in its color |
 | Under both | Description, visually tied to the title block; truncates with "…more" |
